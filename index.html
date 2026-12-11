@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python for AI – Introduction &amp; Getting Started | Priscilla Foundation</title>
+<style>
+:root{--bg:#fafaf7;--sf:#fff;--tx:#1c2321;--mu:#5d6763;--bd:#e2e5e0;--ac:#0f766e;--ac2:#e6f4f1;--cb:#16201e;--ct:#d9efe9;--wn:#b45309;--wb:#fef3e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101615;--sf:#171f1e;--tx:#e8eeec;--mu:#9aa8a4;--bd:#2a3634;--ac:#5eead4;--ac2:#18312d;--cb:#0a0f0e;--ct:#cdeee6;--wn:#fbbf24;--wb:#2b2312;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101615;--sf:#171f1e;--tx:#e8eeec;--mu:#9aa8a4;--bd:#2a3634;--ac:#5eead4;--ac2:#18312d;--cb:#0a0f0e;--ct:#cdeee6;--wn:#fbbf24;--wb:#2b2312;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{display:flex;max-width:1180px;margin:0 auto}
+nav{width:270px;flex-shrink:0;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;padding:28px 18px;border-right:1px solid var(--bd)}
+.brand{font-weight:800;font-size:19px;line-height:1.2}.brand small{display:block;color:var(--ac);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+nav h4{margin:22px 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+nav a{display:block;padding:5px 10px;border-radius:8px;color:var(--tx);text-decoration:none;font-size:14.5px}
+nav a:hover{background:var(--ac2);color:var(--ac)}
+main{flex:1;min-width:0;padding:34px 32px 80px;max-width:820px}
+.hero{padding:6px 0 14px}.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 10px}
+.hero p{color:var(--mu);font-size:18px;margin:0}
+.part{margin:44px 0 0;padding:6px 14px;display:inline-block;background:var(--ac);color:var(--bg);border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+section{margin-top:26px;padding:26px;background:var(--sf);border:1px solid var(--bd);border-radius:16px}
+h2{margin:0 0 4px;font-size:26px;line-height:1.25}.num{color:var(--ac)}
+h3{margin:26px 0 6px;font-size:18px}
+p{margin:10px 0}ul,ol{padding-left:22px}li{margin:5px 0}
+.lead{color:var(--mu)}
+code{background:var(--ac2);color:var(--ac);padding:1px 6px;border-radius:5px;font:0.9em ui-monospace,Menlo,Consolas,monospace}
+pre{position:relative;background:var(--cb);color:var(--ct);padding:16px 18px;border-radius:12px;overflow-x:auto;margin:12px 0;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+.cp{position:absolute;top:8px;right:8px;background:#ffffff1a;color:var(--ct);border:0;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer}
+.note,.warn{padding:12px 16px;border-radius:10px;margin:14px 0;border-left:4px solid var(--ac);background:var(--ac2)}
+.warn{border-color:var(--wn);background:var(--wb)}.note b,.warn b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.warn b{color:var(--wn)}.note b{color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.card{padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}.card b{display:block;margin-bottom:2px}
+.tabs{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+.tabs button{padding:7px 16px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:99px;cursor:pointer;font:inherit;font-size:14px}
+.tabs button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.pane{display:none}.pane.on{display:block}
+details{border:1px solid var(--bd);border-radius:10px;margin:8px 0;padding:2px 16px;background:var(--bg)}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border:1px solid var(--bd);padding:8px 12px;text-align:left}th{background:var(--ac2)}
+@media(max-width:860px){nav{display:none}main{padding:22px 16px 60px}section{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="brand">Python for AI<small>Priscilla Foundation</small></div>
+<h4>Introduction</h4>
+<a href="#who">1 · Is this for you?</a><a href="#follow">2 · How to use these notes</a><a href="#why">3 · Why Python for AI</a><a href="#ai">4 · AI assistants</a>
+<h4>Getting started</h4>
+<a href="#what">5 · What is Python</a><a href="#install">6 · Install Python</a><a href="#vscode">7 · VS Code setup</a><a href="#project">8 · Project &amp; workspace</a><a href="#first">9 · First Python file</a><a href="#venv">10 · Virtual environments</a><a href="#pip">11 · Packages &amp; pip</a><a href="#interactive">12 · Interactive Python</a>
+</nav>
+<main>
+<div class="hero"><h1>Python for AI</h1><p>Written notes for the video series: set up a professional Python environment from zero, using the same tools real teams use.</p></div>
+
+<span class="part">Part 1 · Introduction</span>
+
+<section id="who"><h2><span class="num">1.</span> Is this for you?</h2>
+<p class="lead">Complete beginners and people coming from another language can both follow along. We start at zero but move fast enough that experienced developers don’t get bored.</p>
+<p>The main difference from typical beginner courses: you use <b>professional tools and workflows from day one</b>, so nothing has to be unlearned later.</p>
+<div class="grid"><div class="card"><b>This is for you if…</b>You want to build AI applications and need Python for it, you learn best by doing, and you’re happy to install software, write code and build real projects.</div>
+<div class="card"><b>Not for you if…</b>You want an exhaustive reference of every Python feature, or casual hobby coding without proper tooling. Here we cover what AI work needs, not everything Python can do.</div></div></section>
+
+<section id="follow"><h2><span class="num">2.</span> How to use these notes</h2>
+<p>The video shows each concept live. These notes hold the same material plus extra detail, copy-ready code and deeper explanations. Keep them open while you watch: copy code instead of retyping, and jump to any section you want to revisit.</p>
+<h3>Adjust the pace to yourself</h3>
+<ul><li><b>Too fast?</b> Pause, read the matching section here, and ask an AI assistant to re-explain the idea in simpler words. Some ideas need two or three passes. That’s normal.</li>
+<li><b>Too slow?</b> Use the video timestamps to skip ahead, play at 1.5× or 2×, and skim these notes to decide what deserves attention.</li></ul>
+<h3>About the code examples</h3>
+<p>Examples get more complex over time. The goal isn’t to understand every line immediately; it’s to see what’s possible. A big block of code that feels like too much is fine: you’re laying foundations, and the gaps fill in with practice.</p>
+<div class="note"><b>Best approach</b>Code along, make mistakes and fix them, ask AI when stuck, and after each major section try building something similar on your own. You don’t need to master everything before moving on.</div></section>
+
+<section id="why"><h2><span class="num">3.</span> Why Python for AI</h2>
+<p>Python is the main language of AI research and development. The big AI labs use it heavily for prototyping, experiments and the tooling around their language models, and the core machine-learning frameworks (TensorFlow, PyTorch, scikit-learn, XGBoost) are Python-first.</p>
+<div class="grid"><div class="card"><b>Easy to learn</b>Reads close to plain English.</div><div class="card"><b>AI libraries</b>The major ML frameworks are built for it.</div><div class="card"><b>Industry standard</b>Used across the AI industry.</div><div class="card"><b>Huge community</b>Answers, tutorials and packages for almost everything.</div></div>
+<h3>Same task, less code</h3>
+<p>Average of five numbers in Python:</p>
+<pre><code>numbers = [10, 20, 30, 40, 50]
+average = sum(numbers) / len(numbers)
+print(f"Average: {average}")</code></pre>
+<p>The Java version needs a class, a <code>main</code> method, a manual loop with a running total, and a type cast, roughly ten lines for the same result. Less ceremony means you spend time on ideas instead of syntax.</p>
+<h3>Where Python shows up</h3>
+<ul><li><b>Language models</b> (ChatGPT, Claude): built and served with Python tooling.</li><li><b>Computer vision</b> (self-driving cars): image processing with OpenCV and PyTorch.</li><li><b>Data analysis</b> (recommendations): large datasets handled with pandas and NumPy.</li><li><b>Machine learning</b> (playlist suggestions): scikit-learn and TensorFlow.</li></ul></section>
+
+<section id="ai"><h2><span class="num">4.</span> Learning with AI assistants</h2>
+<p>Any assistant works, free or paid: a plain chat window (ChatGPT, Claude) or one built into your editor (GitHub Copilot, Cursor) so you skip copy-pasting. Use what you already have. They speed you up but aren’t required.</p>
+<h3>Ask good questions</h3>
+<div class="grid"><div class="card"><b>Weak</b><code>My code is not working, plz fix</code></div><div class="card"><b>Strong</b>Say you’re learning Python, state the goal, paste your code and the exact error, then ask a specific question.</div></div>
+<ol><li><b>Ask for explanations:</b> “Explain Python functions simply.”</li><li><b>Debug with context:</b> share code plus the full error message.</li><li><b>Request alternatives:</b> “Show me 3 ways to solve this.”</li><li><b>Verify:</b> run what the AI gives you and ask follow-ups.</li></ol>
+<div class="note"><b>Remember</b>AI should help you learn, not replace learning. Aim to understand the code, not just get it working.</div>
+<h3>Build your own Python tutor</h3>
+<p>Paste a system prompt like this into a custom assistant so it always teaches instead of just fixing:</p>
+<pre><code>You are a patient Python tutor for beginners learning Python for AI.
+- Explain simply, with everyday analogies. Celebrate small wins.
+- For every question: acknowledge the goal, explain any error in plain
+  words, give a corrected commented solution, explain why it works,
+  and suggest one next step.
+- Keep code short, clean, with descriptive variable names.
+- Never give a fix without explaining it, even if asked to "just fix it".
+- When the student is stuck, guide with questions first.</code></pre>
+<p><b>Where to paste it:</b> in ChatGPT (paid plan) use <i>Explore GPTs → Create → Configure → Instructions</i>; in Claude (paid plan) create a <i>Project</i> and paste it into the project instructions; on a free plan paste it at the start of every new chat.</p></section>
+
+<span class="part">Part 2 · Getting started</span>
+
+<section id="what"><h2><span class="num">5.</span> What is Python?</h2>
+<h3>Programming in one idea</h3>
+<p>Programming means writing instructions for a computer, like a recipe. Computers are fast but not smart: every step has to be spelled out precisely.</p>
+<p>Computers only understand binary (1s and 0s), which humans can’t write practically. A programming language sits in the middle: <b>you write</b> readable code → <b>Python translates</b> it → <b>the computer executes</b> it.</p>
+<h3>A first look</h3>
+<pre><code>name = "Sarah"
+age = 25
+print(f"Hello, my name is {name} and I am {age} years old")
+
+if age >= 18:
+    print("I can vote!")
+else:
+    print("I'm too young to vote")</code></pre>
+<p>Even without knowing Python you can probably guess what this does. That readability is its biggest strength. It’s also versatile (websites, AI, automation) with a huge community.</p>
+<div class="warn"><b>Versions</b>Always use <b>Python 3</b>. Python 2 lost support in 2020; if a tutorial mentions it, find a newer one.</div></section>
+
+<section id="install"><h2><span class="num">6.</span> Install Python</h2>
+<p class="lead">Installation differs per OS, but Python behaves identically once installed. Always download from <b>python.org/downloads</b>.</p>
+<div class="tabs" data-g="os"><button class="on">Windows</button><button>macOS</button><button>Linux</button></div>
+<div class="pane on" data-g="os">
+<ol><li>Open python.org/downloads (it detects Windows) and download the installer.</li><li>Run it and <b>tick “Add python.exe to PATH”</b> at the bottom.</li></ol>
+<div class="warn"><b>#1 mistake</b>Skip that box and <code>python</code> won’t work in the terminal.</div>
+<ol start="3"><li>Click <b>Install Now</b> (not Customize), approve the admin prompt, wait 1–2 minutes, then Close.</li><li>Open Terminal (<code>Win + R</code>, type <code>wt</code>) and check:</li></ol>
+<pre><code>python --version
+python</code></pre>
+<p>The second command opens Python; the <code>&gt;&gt;&gt;</code> prompt means it works. Try <code>print("Hello from Python!")</code>, then leave with <code>exit()</code> or <code>Ctrl + Z</code> then Enter.</p>
+<details><summary>“python is not recognized”</summary><p>PATH wasn’t set. Quick test: <code>py --version</code>. Proper fix: uninstall, reinstall with the PATH box ticked. Or add <code>C:\Users\YourName\AppData\Local\Programs\Python\Python313</code> and its <code>\Scripts</code> folder to <i>Environment Variables → System variables → Path</i> (match your real version folder), then reopen Terminal.</p></details>
+<details><summary>Typing python opens Microsoft Store</summary><p>Turn off the Python entries in <i>Settings → Apps → App execution aliases</i> and use the python.org installer; the Store version is limited for development.</p></details>
+<details><summary>Permission or Defender warnings</summary><p>Run the installer as administrator. If Defender flags it, choose <i>More info → Run anyway</i>, or exclude the Python folder.</p></details>
+<details><summary>Several Python versions</summary><p><code>py -0</code> lists them; <code>py -3.12 script.py</code> runs with a specific one.</p></details>
+</div>
+<div class="pane" data-g="os">
+<ol><li>Open Terminal (<code>Cmd + Space</code>, type Terminal) and run <code>python3 --version</code>. macOS ships an older Python for system use, so install a current one anyway.</li><li>Download the <code>.pkg</code> from python.org/downloads, open it, continue through the screens, agree, install (enter your Mac password).</li><li>Open a <b>new</b> Terminal window (important) and verify:</li></ol>
+<pre><code>python3 --version
+python3</code></pre>
+<p>Test with <code>print("Hello from Python!")</code>; exit with <code>exit()</code> or <code>Ctrl + D</code>. On Mac use <code>python3</code> unless you set an alias.</p>
+<details><summary>python3 command not found</summary><p>Close and reopen Terminal. Otherwise add it to PATH:</p><pre><code>echo 'export PATH="/Library/Frameworks/Python.framework/Versions/Current/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc</code></pre></details>
+<details><summary>I want to type python, not python3</summary><pre><code>echo 'alias python=python3' >> ~/.zshrc
+echo 'alias pip=pip3' >> ~/.zshrc
+source ~/.zshrc</code></pre></details>
+<details><summary>SSL / certificate errors</summary><p>Run the bundled certificate script, or <code>pip3 install --upgrade certifi</code>.</p><pre><code>/Applications/Python\ 3.*/Install\ Certificates.command</code></pre></details>
+<details><summary>Alternative: Homebrew</summary><p>If you already use Homebrew: <code>brew install python@3</code>, then <code>python3 --version</code>. Paths differ slightly from the official installer, but both work.</p></details>
+</div>
+<div class="pane" data-g="os">
+<p>Most distributions already include Python 3. Check with <code>python3 --version</code>; use <code>python3</code> (not <code>python</code>) to avoid confusion with Python 2.</p>
+<p><b>Ubuntu / Debian</b></p>
+<pre><code>sudo apt update
+sudo apt install python3 python3-pip python3-venv
+sudo apt install python3-dev build-essential</code></pre>
+<p>Need the newest version? Add the deadsnakes PPA:</p>
+<pre><code>sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install python3.13 python3.13-venv python3.13-dev</code></pre>
+<div class="tbl"><table><tr><th>Distro</th><th>Install command</th></tr>
+<tr><td>Fedora / RHEL</td><td><code>sudo dnf install python3 python3-pip python3-devel</code></td></tr>
+<tr><td>Arch / Manjaro</td><td><code>sudo pacman -S python python-pip base-devel</code></td></tr>
+<tr><td>openSUSE</td><td><code>sudo zypper install python3 python3-pip python3-devel</code></td></tr>
+<tr><td>Alpine</td><td><code>apk add python3 py3-pip python3-dev build-base</code></td></tr></table></div>
+<p>Verify both tools: <code>python3 --version</code> and <code>pip3 --version</code>.</p>
+<details><summary>externally-managed-environment error</summary><p>Modern Linux blocks system-wide pip installs. Use a virtual environment (recommended, see section 10), <code>pip3 install --user name</code>, or <code>pipx</code> for standalone apps.</p></details>
+<details><summary>pip3 not found / Python too old</summary><p>Install <code>python3-pip</code> (or run <code>python3 -m ensurepip</code>). For an old version use deadsnakes, build from source, or manage versions with pyenv.</p></details>
+</div></section>
+
+<section id="vscode"><h2><span class="num">7.</span> VS Code setup</h2>
+<h3>Why VS Code</h3>
+<p>It’s free, the most popular Python editor, and the base of AI editors like Cursor and Windsurf, so shortcuts, layout and extensions you learn here carry over.</p>
+<p>VS Code is technically a code editor; with extensions it becomes an <b>IDE</b> (Integrated Development Environment): it colours your code, flags errors before running, suggests completions, runs programs in one click and helps organise big projects.</p>
+<h3>Install</h3>
+<ul><li><b>Windows:</b> download from code.visualstudio.com and run it. Tick both “Open with Code” context-menu options, “Register Code as an editor”, and “Add to PATH”.</li><li><b>macOS:</b> unzip, drag to Applications, optionally Keep in Dock. If blocked as “unidentified developer”, use <i>Security &amp; Privacy → Open Anyway</i>.</li><li><b>Linux:</b> <code>sudo snap install code --classic</code>, or install the <code>.deb</code>/<code>.rpm</code> from the site.</li></ul>
+<h3>Extensions (left sidebar, four-squares icon)</h3>
+<ul><li><b>Python</b> by Microsoft: essential; adds highlighting, completion and debugging.</li><li><b>Pylance</b>: better completion and error detection.</li><li><b>Jupyter</b>: needed for interactive mode (section 12).</li></ul>
+<h3>Important setting</h3>
+<p>Open Settings (<code>Ctrl/Cmd + ,</code>), search <b>“Python Terminal Execute In File Dir”</b> and enable it. Your script then runs from its own folder, so <code>open('data.csv')</code> finds a file sitting next to it. Without this, Python looks in the project root and you get “file not found” errors.</p>
+<h3>Optional comfort tweaks</h3>
+<p>Atom One Dark theme (<code>Ctrl/Cmd + K</code> then <code>Ctrl/Cmd + T</code>), Material Icon Theme, and setting “tree indent” from 8 to 20. Browse or change shortcuts via <code>Ctrl/Cmd + Shift + P</code> → “keyboard shortcuts”.</p>
+<p><b>Check detection:</b> <code>Ctrl/Cmd + Shift + P</code> → <i>Python: Select Interpreter</i>. Your installation should be listed.</p></section>
+
+<section id="project"><h2><span class="num">8.</span> Project folder &amp; workspace</h2>
+<ol><li>Create one main folder, <code>PythonProjects</code> (Documents on Windows, home folder on Mac/Linux).</li><li>Inside, create <code>python-for-ai</code>. Lowercase with dashes (“kebab-case”) matches GitHub naming.</li><li>In VS Code use <i>File → Open Folder</i>, or right-click the folder → Open with Code.</li></ol>
+<p>The interface: <b>left sidebar</b> = files, <b>main area</b> = editor, <b>bottom panel</b> = terminal/problems/output, <b>top</b> = tabs. VS Code works with <b>folders</b>, not loose files, so it understands your whole project.</p>
+<h3>Save as a workspace</h3>
+<p><i>File → Save Workspace As…</i>, save inside the project as <code>python-for-ai.code-workspace</code>. A workspace is a bookmark remembering the folder, project settings, open files and debug config. Test it: close VS Code and double-click that file.</p>
+<pre><code>PythonProjects/
+└── python-for-ai/
+    └── python-for-ai.code-workspace</code></pre></section>
+
+<section id="first"><h2><span class="num">9.</span> Your first Python file</h2>
+<p>Create <code>hello.py</code> in the Explorer. The <code>.py</code> extension tells VS Code and Python it’s Python code (<code>.txt</code> is plain text, <code>.md</code> is Markdown). It switches on colours and Python features, and shows “Python” bottom-right.</p>
+<pre><code>print("Hello, World!")
+print("I'm learning Python for AI")</code></pre>
+<p><code>print()</code> displays a value on screen and you’ll use it constantly. Check the bottom-right shows your Python 3 interpreter; otherwise click it and pick the one you installed.</p>
+<h3>Three ways to run</h3>
+<ul><li>The ▶ Run button, top-right (easiest)</li><li>Right-click → <i>Run Python File in Terminal</i></li><li><code>Ctrl + F5</code> (Win/Linux) or <code>Cmd + F5</code> (Mac)</li></ul>
+<h3>What really happens</h3>
+<p>Run just types a terminal command for you: <code>python hello.py</code> (<code>python3</code> on Mac/Linux). That means “find Python, open this file, execute it.” Python reads the file, converts it to machine instructions, and runs it <b>top to bottom, left to right</b>, so order matters: line 2 can’t run before line 1. The same command works on servers and in automation, and later you’ll add arguments like <code>python script.py --option value</code>.</p>
+<h3>Integrated terminal</h3>
+<p>Toggle with <code>Ctrl + `</code> (Cmd on Mac). Try <code>python --version</code>, clear with <code>cls</code> (Windows) or <code>clear</code> (Mac/Linux), and press ↑ to recall commands. Save with <code>Ctrl/Cmd + S</code>; a dot on the tab means unsaved changes.</p>
+<div class="note"><b>Think of it this way</b>VS Code is a friendly wrapper around the terminal. Clicking Run is typing <code>python hello.py</code>.</div></section>
+
+<section id="venv"><h2><span class="num">10.</span> Virtual environments</h2>
+<h3>The problem</h3>
+<p>The Python you installed is the “system Python”, shared by everything on your computer:</p>
+<ul><li>Windows: <code>C:\Users\YourName\AppData\Local\Programs\Python\Python313\</code></li><li>macOS: <code>/Library/Frameworks/Python.framework/Versions/3.13/</code></li><li>Linux: <code>/usr/bin/python3</code></li></ul>
+<p><b>Packages</b> are ready-made code others wrote (<code>requests</code> for web downloads, <code>pandas</code> for data, <code>openai</code> for AI models), and each has versions. If Project A needs version 1 of a tool and Project B needs version 2, installing for B breaks A.</p>
+<h3>The solution</h3>
+<p>A virtual environment is a <b>private copy of Python for one project</b>: its own folder, its own interpreter, its own packages, fully isolated. Make one for every project; it prevents many headaches.</p>
+<h3>Create it</h3>
+<p><b>Method 1 (easier):</b> <code>Ctrl/Cmd + Shift + P</code> → <i>Python: Create Environment</i> → <i>Venv</i> → pick your Python. VS Code creates and activates it.</p>
+<p><b>Method 2:</b> in the integrated terminal, inside your project folder:</p>
+<pre><code># Windows
+python -m venv .venv
+# macOS / Linux
+python3 -m venv .venv</code></pre>
+<p><code>-m venv</code> runs Python’s built-in environment module and <code>.venv</code> is the folder name (the dot hides it on Mac/Linux). It holds a Python copy, a spot for packages, and activation scripts.</p>
+<pre><code>python-for-ai/
+├── .venv/
+├── hello.py
+└── python-for-ai.code-workspace</code></pre>
+<h3>Activate it</h3>
+<p><code>Ctrl/Cmd + Shift + P</code> → <i>Python: Select Interpreter</i> → choose the entry with <code>.venv</code> (like <code>./.venv/bin/python</code>). You’ll see <code>(.venv)</code> at the start of your terminal prompt. VS Code remembers this and re-activates it each time you open the project.</p>
+<details><summary>venv command not found</summary><p>On Ubuntu/Debian: <code>sudo apt install python3-venv</code>.</p></details>
+<details><summary>Permission denied (Mac/Linux)</summary><p><code>chmod +x .venv/bin/activate</code></p></details>
+<details><summary>VS Code doesn’t see the venv</summary><p>Run <i>Developer: Reload Window</i>, select the interpreter again, and confirm the Python extension is installed.</p></details>
+<div class="note"><b>Anaconda?</b>It’s popular in data science, but unless your company or project requires it, stick with built-in venv: lighter, faster, simpler.</div></section>
+
+<section id="pip"><h2><span class="num">11.</span> Packages &amp; pip</h2>
+<p><b>pip</b> (“Pip Installs Packages”) is Python’s package manager. It downloads packages, installs them into the active environment and handles versions and dependencies. It comes with Python, and your venv has its own copy.</p>
+<p>Open the terminal (<code>Ctrl/Cmd + `</code>). The <code>(.venv)</code> prefix confirms installs go to this project, not system Python.</p>
+<pre><code>pip install requests</code></pre>
+<p><b>What happened:</b> pip contacted <b>PyPI</b> (the Python Package Index, 500,000+ packages), downloaded the code, and saved it in <code>.venv/lib/python3.x/site-packages/</code> (Windows: <code>.venv\Lib\site-packages</code>). It’s just Python files; go look.</p>
+<pre><code>import requests
+
+response = requests.get("https://api.github.com")
+print(response.status_code)  # 200 means success</code></pre>
+<p>Two lines replace dozens of lines of low-level networking code.</p>
+<h3>Everyday commands</h3>
+<pre><code>pip list                      # what's installed
+pip install requests==2.30.0  # exact version
+pip install "requests>=2.28.0"  # minimum version
+pip install "requests~=2.31.0"  # compatible version
+pip uninstall requests        # remove (asks to confirm)</code></pre>
+<p><code>pip list</code> shows extras like <code>urllib3</code>: dependencies that <code>requests</code> needs, installed automatically.</p>
+<details><summary>pip: command not found</summary><p>The venv probably isn’t active. Look for <code>(.venv)</code>, or reselect the interpreter.</p></details>
+<details><summary>Permission denied</summary><p>You’re installing into system Python. Activate the venv and <b>never</b> use <code>sudo pip install</code>.</p></details>
+<details><summary>Package not found</summary><p>Install names can differ from product names. Check pypi.org: “Beautiful Soup” is <code>beautifulsoup4</code>; OpenAI is <code>openai</code>.</p></details></section>
+
+<section id="interactive"><h2><span class="num">12.</span> Interactive Python</h2>
+<p>This is the way you’ll code through the series: it combines a clean <code>.py</code> file with the run-as-you-go feel of a Jupyter notebook. Like tasting while cooking, instead of waiting for the whole meal.</p>
+<ul><li>Write in a normal <code>.py</code> file</li><li>Run any piece with <code>Shift + Enter</code></li><li>See results in a side panel</li><li>Variables stay in memory between runs</li></ul>
+<p>It suits AI work, where you constantly inspect data, test transformations and compare outputs. Re-running a whole file each time would be slow.</p>
+<h3>Setup</h3>
+<ol><li>With <code>(.venv)</code> active, install the kernel: <pre><code>pip install ipykernel</code></pre></li><li>Open Settings (<code>Ctrl/Cmd + ,</code>), search “execute selection”, and enable <b>Jupyter › Interactive Window › Text Editor: Execute Selection</b>. Now <code>Shift + Enter</code> runs code in the interactive window instead of the plain terminal.</li></ol>
+<h3>Try it</h3>
+<p>Create <code>interactive_demo.py</code>, paste this, put the cursor on line 1 and press <code>Shift + Enter</code>:</p>
+<pre><code>name = "Python Learner"
+print(f"Hello, {name}!")
+
+numbers = [1, 2, 3, 4, 5]
+print(f"Numbers: {numbers}")
+
+total = sum(numbers)
+print(f"Total: {total}")</code></pre>
+<p>An interactive window opens on the right and runs line by line. You can also highlight any selection and run only that.</p>
+<h3>Variables persist</h3>
+<pre><code>message = "Hello"
+print(message + " World!")
+message = message.upper()
+print(message)</code></pre>
+<p>Run these one at a time: <code>message</code> stays available for the whole session, so you can change and reuse it without starting over.</p>
+<div class="note"><b>You’re set</b>Python, VS Code, a project, a virtual environment, pip and interactive mode are ready. Next up: Python basics.</div></section>
+</main>
+</div>
+<script>
+document.querySelectorAll('.tabs').forEach(function(t){var g=t.dataset.g,b=t.querySelectorAll('button'),p=document.querySelectorAll('.pane[data-g="'+g+'"]');b.forEach(function(x,i){x.onclick=function(){b.forEach(function(y,j){y.classList.toggle('on',i==j);p[j].classList.toggle('on',i==j)})}})});
+document.querySelectorAll('pre').forEach(function(p){var c=document.createElement('button');c.className='cp';c.textContent='Copy';c.onclick=function(){try{navigator.clipboard.writeText(p.innerText.replace(/^Copy\n?/,''));c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1200)}catch(e){}};p.appendChild(c)});
+</script>
+</body>
+</html>
